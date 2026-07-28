@@ -120,6 +120,8 @@
     .proj-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; flex: 1; }
     .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; }
     .proj-tag { font-family: 'DM Mono', monospace; font-size: 0.68rem; padding: 3px 9px; border-radius: 3px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); }
+    .proj-tag-link { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+    .proj-tag-link:hover { border-color: var(--accent); color: var(--accent2); background: rgba(99,102,241,0.1); }
 
         #CONTACT { flex-direction: column; max-width: 700px; margin: 0 auto; width: 100%; text-align: center; }
     .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 3rem; width: 100%; }
@@ -338,29 +340,40 @@
         <span class="proj-tag">FastAPI</span>
         <span class="proj-tag">SQLite</span>
         <span class="proj-tag">Three.js</span>
+        <a href="https://github.com/ayushiiiyadav/KharchaBook" class="proj-tag proj-tag-link" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="https://kharcha-book-eight.vercel.app/" class="proj-tag proj-tag-link" target="_blank">
+          <i class="fa fa-arrow-up-right-from-square"></i> Live Demo
+        </a>
       </div>
     </div>
 
     <div class="proj-card">
       <div class="proj-top">
-        <div class="proj-icon ai-icon"><i class="fa fa-robot"></i></div>
-       
+        <div class="proj-icon ai-icon"><i class="fa fa-comments"></i></div>
+        <div class="proj-links">
+          <a href="https://github.com/ayushiiiyadav/Buddy" class="proj-link" target="_blank" aria-label="GitHub repo"><i class="fab fa-github"></i></a>
+        </div>
       </div>
       <span class="proj-badge">AI · Featured</span>
-      <div class="proj-name">AI Chatbot</div>
-      <p class="proj-desc">A conversational AI chatbot powered by OpenAI's API with context-aware responses, chat history, and a sleek real-time interface. Supports multi-turn conversations and custom system prompts.</p>
+      <div class="proj-name">Buddy</div>
+      <p class="proj-desc">An AI-powered companion app built with a FastAPI backend and React/Next.js frontend, designed to deliver context-aware, real-time interactions with a clean, modern interface.</p>
       <div class="proj-stack">
-        <span class="proj-tag">React</span>
-        <span class="proj-tag">Node.js</span>
-        <span class="proj-tag">OpenAI API</span>
-        <span class="proj-tag">Express</span>
+        <span class="proj-tag">Next.js</span>
+        <span class="proj-tag">FastAPI</span>
+        <a href="https://github.com/ayushiiiyadav/Buddy" class="proj-tag proj-tag-link" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
       </div>
     </div>
 
     <div class="proj-card">
       <div class="proj-top">
         <div class="proj-icon ai-icon"><i class="fa fa-brain"></i></div>
-        
+        <div class="proj-links">
+          <a href="https://github.com/ayushiiiyadav/magic-quiz" class="proj-link" target="_blank" aria-label="GitHub repo"><i class="fab fa-github"></i></a>
+        </div>
       </div>
       <span class="proj-badge">AI · Featured</span>
       <div class="proj-name">Magic Quiz</div>
@@ -370,13 +383,19 @@
         <span class="proj-tag">OpenAI API</span>
         <span class="proj-tag">MongoDB</span>
         <span class="proj-tag">Node.js</span>
+        <a href="https://github.com/ayushiiiyadav/magic-quiz" class="proj-tag proj-tag-link" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
       </div>
     </div>
 
     <div class="proj-card">
       <div class="proj-top">
         <div class="proj-icon"><i class="fa fa-cart-shopping"></i></div>
-        
+        <div class="proj-links">
+          <a href="https://github.com/ayushiiiyadav/E-Commerce-Website" class="proj-link" target="_blank" aria-label="GitHub repo"><i class="fab fa-github"></i></a>
+          <a href="https://zivara-gamma.vercel.app" class="proj-link" target="_blank" aria-label="Live demo"><i class="fa fa-arrow-up-right-from-square"></i></a>
+        </div>
       </div>
       <span class="proj-badge">Full Stack</span>
       <div class="proj-name">Zivara — E-Commerce</div>
@@ -385,24 +404,14 @@
         <span class="proj-tag">HTML5</span>
         <span class="proj-tag">CSS3</span>
         <span class="proj-tag">JavaScript</span>
+        <a href="https://github.com/ayushiiiyadav/E-Commerce-Website" class="proj-tag proj-tag-link" target="_blank">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="https://zivara-gamma.vercel.app" class="proj-tag proj-tag-link" target="_blank">
+          <i class="fa fa-arrow-up-right-from-square"></i> Live Demo
+        </a>
       </div>
     </div>
-
-    <div class="proj-card">
-      <div class="proj-top">
-        <div class="proj-icon"><i class="fa fa-check-square"></i></div>
-       
-      </div>
-      <span class="proj-badge">Frontend</span>
-      <div class="proj-name">To-Do List App</div>
-      <p class="proj-desc">A dynamic to-do list app enabling users to add, delete, and manage tasks with priority tagging, local storage persistence, and a clean, minimal interface.</p>
-      <div class="proj-stack">
-        <span class="proj-tag">HTML5</span>
-        <span class="proj-tag">CSS3</span>
-        <span class="proj-tag">JavaScript</span>
-      </div>
-    </div>
-
   </div>
 </section>
 
