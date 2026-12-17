@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ayushi Yadav | Full Stack Developer">
   <meta name="twitter:description" content="Full Stack Developer building clean, purposeful web experiences with React, Next.js, FastAPI, and AI integrations.">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
@@ -53,18 +53,31 @@
 
     section { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 7rem 4rem 4rem; }
 
-    #WELCOME { flex-direction: column; text-align: center; }
+    #WELCOME { flex-direction: column; text-align: center; padding-bottom: 8rem; }
     .hero-tag { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--teal); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
-    .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.03em; opacity: 0; animation: fadeUp 0.7s 0.35s forwards; }
-    .hero-name .accent { color: var(--accent); }
+    .hero-name { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(3.4rem, 9vw, 7.5rem); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; opacity: 0; animation: fadeUp 0.9s 0.35s forwards; }
+    .hero-name .accent { color: var(--accent2); font-style: italic; }
     .hero-typed { font-size: clamp(1rem, 2.5vw, 1.4rem); color: var(--muted); margin-top: 1.5rem; min-height: 2rem; font-weight: 300; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
-    .hero-bio { max-width: 560px; margin: 1.5rem auto 0; color: var(--muted); font-size: 1rem; line-height: 1.8; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
-    .hero-btns { display: flex; gap: 1rem; margin-top: 2.5rem; justify-content: center; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; flex-wrap: wrap; }
+    .hero-bio { max-width: 780px; width: 100%; margin: 2rem auto 0; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+    .scene-stage { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(1.45rem, 3.3vw, 2.4rem); line-height: 1.25; min-height: 2.7em; display: flex; align-items: center; justify-content: center; color: rgba(241,245,249,0.92); }
+    .scene { animation: drift 9s ease-in-out infinite alternate; }
+    .word { display: inline-block; opacity: 0; filter: blur(12px); transform: translateY(22px); margin: 0 0.12em; will-change: transform, opacity, filter; }
+    .scene.in .word { animation: wordIn 1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--w) * 90ms); }
+    .scene.out .word { animation: wordOut 0.8s cubic-bezier(.6,0,.8,.4) forwards; animation-delay: calc(var(--w) * 35ms); }
+    .word.hl { font-style: italic; background: linear-gradient(90deg, var(--accent2), var(--teal), var(--accent2)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .scene.in .word.hl { animation: wordIn 1s cubic-bezier(.2,.7,.2,1) forwards, shimmer 3.2s linear infinite; animation-delay: calc(var(--w) * 90ms), 0s; }
+    .scene.out .word.hl { animation: wordOut 0.8s cubic-bezier(.6,0,.8,.4) forwards, shimmer 3.2s linear infinite; animation-delay: calc(var(--w) * 35ms), 0s; }
+    .scene-meta { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 1.4rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--muted); }
+    .scene-bar { width: 120px; height: 1px; background: rgba(148,163,184,0.25); overflow: hidden; }
+    .scene-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent2), var(--teal)); transform: scaleX(0); transform-origin: left; }
+    .scene-bar i.run { animation: barFill var(--dur, 4s) linear forwards; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hero-btns { display: flex; gap: 1rem; margin-top: 2.5rem; justify-content: center; opacity: 0; animation: fadeUp 0.8s 1.3s forwards; flex-wrap: wrap; }
     .btn-primary { padding: 0.75rem 2rem; background: var(--accent); color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; border: none; cursor: none; }
     .btn-primary:hover { background: #818cf8; transform: translateY(-2px); }
     .btn-outline { padding: 0.75rem 2rem; border: 1px solid var(--border); color: var(--text); border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent2); transform: translateY(-2px); }
-    .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; animation: fadeUp 1s 1.2s forwards; }
+    .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; animation: fadeUp 1s 1.8s forwards; }
     .scroll-hint span { font-size: 0.7rem; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.1em; }
     .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--accent), transparent); animation: scrollPulse 2s infinite; }
 
@@ -150,6 +163,11 @@
     footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; font-family: 'DM Mono', monospace; position: relative; z-index: 1; }
     footer span { color: var(--accent); }
 
+    @keyframes wordIn { to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+    @keyframes wordOut { from { opacity: 1; filter: blur(0); transform: translateY(0); } to { opacity: 0; filter: blur(10px); transform: translateY(-18px); } }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    @keyframes drift { from { transform: translateY(-3px); letter-spacing: 0; } to { transform: translateY(3px); letter-spacing: 0.012em; } }
+    @keyframes barFill { to { transform: scaleX(1); } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes scrollPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -183,6 +201,10 @@
       .mobile-nav, .hamburger, .nav-overlay { display: none; }
     }
   
+    @media (prefers-reduced-motion: reduce) {
+      .scene, .word, .word.hl { animation: none !important; opacity: 1; filter: none; transform: none; }
+      .scene-bar i { animation: none !important; transform: scaleX(1); }
+    }
     @media (hover: none) {
       body, .btn-primary, .hamburger { cursor: auto; }
       .cursor, .cursor-ring { display: none; }
@@ -230,7 +252,11 @@
   <div class="hero-tag">Full Stack Developer · Open to Internships &amp; Full-Time Roles · India 🇮🇳</div>
   <h1 class="hero-name">Ayushi<br><span class="accent">Yadav.</span></h1>
   <div class="hero-typed"><span id="typed"></span></div>
-  <p class="hero-bio">Full Stack Developer passionate about building clean, purposeful web experiences. I love turning real-world problems into working products, from a kirana-store inventory app to an AI that answers questions from thousands of app reviews.</p>
+  <div class="hero-bio">
+    <p class="sr-only">I turn real-world problems into working products: a kirana store that talks back in four languages, and an AI that reads thousands of reviews. Full stack, end to end, from idea to deployed.</p>
+    <div class="scene-stage" id="stage" aria-hidden="true">I turn real-world problems into working products.</div>
+    <div class="scene-meta" aria-hidden="true"><span id="sceneNo">01</span><div class="scene-bar"><i id="sceneBar"></i></div><span id="sceneTotal">04</span></div>
+  </div>
   <div class="hero-btns">
     <a href="#PROJECTS" class="btn-primary">View Projects</a>
     <a href="#CONTACT" class="btn-outline">Get In Touch</a>
@@ -650,6 +676,63 @@
   hamburger.addEventListener('click', toggleMobileNav);
   navOverlay.addEventListener('click', closeMobileNav);
   mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+
+  /* cinematic title cards: words reveal, hold, dissolve, then the next scene plays, looping forever */
+  (function () {
+    const scenes = [
+      'I turn real-world problems into working products.',
+      'A kirana store that <em>talks back</em> in four languages.',
+      'An AI that reads <em>thousands of reviews</em> so you don\'t have to.',
+      'Full stack. <em>End to end.</em> Idea to deployed.'
+    ];
+    const stage = document.getElementById('stage');
+    const no = document.getElementById('sceneNo');
+    const bar = document.getElementById('sceneBar');
+    document.getElementById('sceneTotal').textContent = String(scenes.length).padStart(2, '0');
+    if (!stage) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function build(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      const frag = document.createDocumentFragment();
+      let w = 0;
+      (function walk(node, hl) {
+        node.childNodes.forEach(n => {
+          if (n.nodeType === 3) {
+            n.textContent.split(/\s+/).filter(Boolean).forEach(t => {
+              const sp = document.createElement('span');
+              sp.className = 'word' + (hl ? ' hl' : '');
+              sp.style.setProperty('--w', w++);
+              sp.textContent = t;
+              frag.appendChild(sp);
+              frag.appendChild(document.createTextNode(' '));
+            });
+          } else if (n.nodeName === 'EM') { walk(n, true); }
+        });
+      })(tmp, false);
+      return { frag, count: w };
+    }
+
+    let i = 0;
+    function play() {
+      const { frag, count } = build(scenes[i]);
+      const el = document.createElement('div');
+      el.className = 'scene in';
+      el.appendChild(frag);
+      stage.innerHTML = '';
+      stage.appendChild(el);
+      no.textContent = String(i + 1).padStart(2, '0');
+      const reveal = 1000 + count * 90;
+      const hold = 2600;
+      bar.classList.remove('run'); void bar.offsetWidth;
+      bar.style.setProperty('--dur', (reveal + hold) + 'ms');
+      bar.classList.add('run');
+      setTimeout(() => { el.classList.remove('in'); el.classList.add('out'); }, reveal + hold);
+      setTimeout(() => { i = (i + 1) % scenes.length; play(); }, reveal + hold + 900);
+    }
+    if (reduce) { no.textContent = '01'; bar.style.transform = 'scaleX(1)'; } else { play(); }
+  })();
 
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(entries => {
